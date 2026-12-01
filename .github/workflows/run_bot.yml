@@ -21,6 +21,8 @@ jobs:
         run: pip install requests
 
       - name: Запуск скрипта бота
+        env:
+          GITVERSE_TOKEN: ${{ secrets.GITVERSE_TOKEN }}
         run: python bot.py
 
       - name: Сохранение обновленных ключей в репозиторий
