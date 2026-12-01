@@ -6,16 +6,11 @@ import requests
 def fetch_clean_configs(url):
     """Скачивает подписку по ссылке и убирает служебные метаданные."""
     try:
+        token = "87ff6cab82df6685e7af4ff1af271d899fa856c1"
         headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Authorization": f"Bearer {token}"
         }
-
-        token = os.getenv("87ff6cab82df6685e7af4ff1af271d899fa856c1")
-        if token:
-            headers["Authorization"] = f"Bearer {token.strip()}"
-        else:
-            print("[!] Предупреждение: GITVERSE_TOKEN не найден, запрос пойдет анонимно.")
-
         print(f"Запрос данных с {url}...")
         response = requests.get(url, headers=headers, timeout=15)
 
